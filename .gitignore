@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Project specific
+backend/uploads/
+temp_uploads/
+*.db
+*.log
+__pycache__/
+.venv/

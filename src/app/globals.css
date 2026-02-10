@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-accent: #3b82f6;
+  --color-accent-foreground: #ffffff;
+
+  --radius-lg: 1rem;
+  --radius-md: 0.75rem;
+  --radius-sm: 0.5rem;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #020617;
+  --card: rgba(255, 255, 255, 0.7);
+  --card-foreground: #020617;
+  --font-sans: 'Inter', system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #020617;
+    --foreground: #f8fafc;
+    --card: rgba(15, 23, 42, 0.6);
+    --card-foreground: #f8fafc;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --card: rgba(15, 23, 42, 0.6);
+  --card-foreground: #f8fafc;
+}
+
+/* Base styles */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    transition: background-color 0.3s, color 0.3s;
+  }
+}
+
+/* Liquid Glass effect */
+.liquid-glass {
+  background: var(--card);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.dark .liquid-glass {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Bento Grid Utilities */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
+
+/* Focus Mode Support */
+.focus-mode main>div>.grid>*:not(:hover) {
+  opacity: 0.15;
+  filter: grayscale(0.8) blur(2px);
+  transition: all 0.5s ease;
+}
+
+.focus-mode main>div>.grid>*:hover {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.02);
+  z-index: 50;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Dyslexic Mode Font Styling */
+.dyslexic-mode {
+  letter-spacing: 0.05em !important;
+  line-height: 1.8 !important;
+}
+
+.dyslexic-mode h1,
+.dyslexic-mode h2,
+.dyslexic-mode h3,
+.dyslexic-mode h4,
+.dyslexic-mode p,
+.dyslexic-mode span,
+.dyslexic-mode div {
+  font-family: 'OpenDyslexic', 'Segoe UI', sans-serif !important;
 }
